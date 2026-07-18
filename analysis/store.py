@@ -39,13 +39,25 @@ def load_parquet(path: str | Path) -> pl.DataFrame:
     return pl.read_parquet(path)
 
 
+def source_size(ndjson_path: str | Path) -> int:
+    """Размер исходных данных в байтах.
+
+    Для каталога считается сумма всех NDJSON-файлов: размер самого каталога
+    к объёму данных отношения не имеет, а конвейер часто запускают именно по
+    каталогу с несколькими выгрузками.
+    """
+    path = Path(ndjson_path)
+    if path.is_dir():
+        return sum(file.stat().st_size for file in path.glob("*.ndjson"))
+    return path.stat().st_size
+
+
 def compression_gain(ndjson_path: str | Path, parquet_path: str | Path) -> float:
     """Во сколько раз Parquet компактнее исходного NDJSON."""
-    ndjson_size = Path(ndjson_path).stat().st_size
     parquet_size = Path(parquet_path).stat().st_size
     if parquet_size == 0:
         return float("inf")
-    return ndjson_size / parquet_size
+    return source_size(ndjson_path) / parquet_size
 
 
 def main() -> None:

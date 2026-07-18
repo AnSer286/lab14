@@ -120,3 +120,26 @@ def test_parquet_preserves_datetime_type(clean_df, tmp_path):
 
     assert restored.schema["published"] == pl.Datetime
     assert restored.schema["title_length"] == pl.Int32
+
+
+def test_compression_gain_handles_directory(clean_df, sample_path, tmp_path):
+    """Регрессия: для каталога считаем сумму файлов, а не размер самого каталога."""
+    source_dir = tmp_path / "выгрузки"
+    source_dir.mkdir()
+    content = sample_path.read_text(encoding="utf-8")
+    (source_dir / "run1.ndjson").write_text(content, encoding="utf-8")
+    (source_dir / "run2.ndjson").write_text(content, encoding="utf-8")
+
+    from store import source_size
+
+    # Сравниваем с фактическими размерами файлов: write_text на Windows
+    # заменяет переводы строк, поэтому копия не равна оригиналу байт в байт.
+    expected = sum(file.stat().st_size for file in source_dir.glob("*.ndjson"))
+    assert source_size(source_dir) == expected
+    assert expected > sample_path.stat().st_size, "две выгрузки больше одной"
+
+    parquet = save_parquet(clean_df, tmp_path / "news.parquet")
+    gain = compression_gain(source_dir, parquet)
+    assert gain > 0
+    # Размер каталога (несколько сотен байт) дал бы абсурдно малое значение.
+    assert gain == pytest.approx(source_size(source_dir) / parquet.stat().st_size)
