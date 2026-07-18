@@ -1,0 +1,10 @@
+{"source":"Лента А","title":"Первая новость","link":"https://a.example/1","category":"Политика","published":"2026-07-18T10:00:00Z","title_length":14,"summary_length":120,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента А","title":"Вторая новость","link":"https://a.example/2","category":"Экономика","published":"2026-07-18T11:30:00Z","title_length":14,"summary_length":80,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента А","title":"Первая новость","link":"https://a.example/1","category":"Политика","published":"2026-07-18T10:00:00Z","title_length":14,"summary_length":120,"fetched_at":"2026-07-19T09:05:00Z"}
+{"source":"Лента Б","title":"Третья новость","link":"https://b.example/3","category":"Спорт","published":"2026-07-18T12:15:00Z","title_length":14,"summary_length":200,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента Б","title":"Четвёртая новость","link":"https://b.example/4","category":"","published":"2026-07-18T13:45:00Z","title_length":17,"summary_length":0,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента Б","title":"Пятая новость","link":"https://b.example/5","category":"Спорт","published":"","title_length":13,"summary_length":50,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента Б","title":"","link":"https://b.example/6","category":"Культура","published":"2026-07-18T14:00:00Z","title_length":0,"summary_length":30,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента В","title":"Новость без ссылки","link":"","category":"Наука","published":"2026-07-18T15:20:00Z","title_length":18,"summary_length":90,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента В","title":"Седьмая новость","link":"https://c.example/7","category":"Наука","published":"2026-07-18T16:10:00Z","title_length":15,"summary_length":140,"fetched_at":"2026-07-19T09:00:00Z"}
+{"source":"Лента В","title":"Восьмая новость","link":"https://c.example/8","category":"Наука","published":"2026-07-18T17:05:00Z","title_length":15,"summary_length":60,"fetched_at":"2026-07-19T09:00:00Z"}
