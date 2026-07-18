@@ -1,0 +1,21 @@
+*.exe
+*.dll
+*.so
+*.pyd
+*.pyc
+__pycache__/
+.venv/
+venv/
+target/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.parquet
+
+# Артефакты конвейера: собранные данные и сгенерированные графики
+data/
+bin/
+*.ndjson
+!testdata/*.ndjson
+.coverage
