@@ -1,0 +1,7 @@
+{
+  "feeds": [
+    "https://lenta.ru/rss/news",
+    "https://ria.ru/export/rss2/archive/index.xml",
+    "https://www.vedomosti.ru/rss/news"
+  ]
+}
