@@ -11,6 +11,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
 )
 
@@ -40,7 +42,11 @@ func main() {
 	}
 
 	client := &http.Client{Timeout: *timeout}
-	ctx := context.Background()
+
+	// Graceful shutdown (задание 3): по SIGINT/SIGTERM контекст отменяется,
+	// сбор прекращается, а писатель дописывает уже полученные новости.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
 	// Буферизованный канал развязывает сбор и запись: горутины-сборщики не
 	// ждут диск, писатель не ждёт сеть.
@@ -56,6 +62,9 @@ func main() {
 	closeErr := writer.Close()
 
 	written, batches := writer.Stats()
+	if ctx.Err() != nil {
+		log.Printf("получен сигнал остановки: буфер дописан, данные не потеряны")
+	}
 	log.Printf("записано новостей: %d, пачек: %d -> %s", written, batches, *outPath)
 
 	if runErr != nil {
