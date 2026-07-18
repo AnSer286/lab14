@@ -149,9 +149,16 @@ func (w *BatchWriter) Run(ctx context.Context, items <-chan Item, flushEvery tim
 	}
 }
 
+// drainTimeout ограничивает добор данных при остановке: сборщики после отмены
+// контекста тоже останавливаются, но полагаться на это нельзя — источник,
+// который пишет быстрее, чем мы успеваем читать, иначе удержал бы нас в цикле
+// навсегда и остановка перестала бы быть graceful.
+const drainTimeout = 2 * time.Second
+
 // drain забирает из канала уже поступившие новости, не блокируясь на ожидании
 // новых, и сбрасывает всё на диск.
 func (w *BatchWriter) drain(items <-chan Item) error {
+	deadline := time.After(drainTimeout)
 	for {
 		select {
 		case item, ok := <-items:
@@ -161,7 +168,11 @@ func (w *BatchWriter) drain(items <-chan Item) error {
 			if err := w.Add(item); err != nil {
 				return err
 			}
+		case <-deadline:
+			// Добирали слишком долго: пишем то, что есть, и выходим.
+			return w.Flush()
 		default:
+			// Канал опустел — данных больше нет.
 			return w.Flush()
 		}
 	}
